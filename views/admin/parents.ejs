@@ -1,0 +1,97 @@
+<% title = 'Manage Parents' %>
+<%- include('../partials/header') %>
+<h1>Parents</h1>
+
+<% if (error) { %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <%= error %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<% if (success) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <%= success %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
+
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addParentModal">+ Add Parent</button>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr><th>Name</th><th>Email</th><th>Phone</th><th>Password</th><th>Linked Children</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        <% parents.forEach(p => { %>
+        <tr>
+            <td><%= p.parent.fullName %> <br><small class="text-muted">ID: <%= p.parent._id.toString().slice(-6) %></small></td>
+            <td><%= p.parent.email %></td>
+            <td><%= p.parent.phone || '-' %></td>
+            <td><code><%= p.parent.plainPassword || '—' %></code></td>
+            <td>
+                <% p.children.forEach(c => { %>
+                    <span class="badge bg-info"><%= c.name %></span>
+                    <form method="POST" action="/admin/parents/unlink" style="display:inline;">
+                        <input type="hidden" name="parentId" value="<%= p.parent._id %>">
+                        <input type="hidden" name="studentId" value="<%= c._id %>">
+                        <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Unlink this child?')">✖</button>
+                    </form>
+                    <br>
+                <% }) %>
+                <% if (p.children.length === 0) { %>None<% } %>
+                <hr>
+                <form method="POST" action="/admin/parents/link" class="mt-2">
+                    <input type="hidden" name="parentId" value="<%= p.parent._id %>">
+                    <select name="studentId" class="form-select form-select-sm d-inline w-auto">
+                        <option value="">Link another child</option>
+                        <% students.forEach(s => { %>
+                            <% if (!p.children.some(c => c._id.toString() === s._id.toString())) { %>
+                                <option value="<%= s._id %>"><%= s.name %> (<%= s.studentNumber %>)</option>
+                            <% } %>
+                        <% }) %>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-success">Link</button>
+                </form>
+              </td>
+               <td>
+                <form method="POST" action="/admin/parents/reset/<%= p.parent._id %>" style="display:inline;">
+                    <button class="btn btn-sm btn-warning">Reset Password (12345)</button>
+                </form>
+                <form method="POST" action="/admin/parents/delete/<%= p.parent._id %>" style="display:inline;">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete parent? This will unlink all children.')">Delete</button>
+                </form>
+               </td>
+           </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<!-- Add Parent Modal -->
+<div class="modal fade" id="addParentModal">
+    <div class="modal-dialog">
+        <form method="POST" action="/admin/parents/create">
+            <div class="modal-content">
+                <div class="modal-header"><h5>Add New Parent</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <input name="fullName" placeholder="Full Name" class="form-control mb-2" required>
+                    <input name="email" type="email" placeholder="Email" class="form-control mb-2" required>
+                    <input name="phone" placeholder="Phone (optional)" class="form-control mb-2">
+                    <input name="password" placeholder="Password (leave empty for auto-generate)" class="form-control mb-2">
+                    <select name="studentId" class="form-control mb-2">
+                        <option value="">Link a child now (optional)</option>
+                        <% students.forEach(s => { %>
+                            <option value="<%= s._id %>"><%= s.name %> (<%= s.studentNumber %>)</option>
+                        <% }) %>
+                    </select>
+                    <small class="text-muted">If password left empty, a random one will be generated and shown in terminal.</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Create Parent</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

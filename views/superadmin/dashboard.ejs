@@ -1,0 +1,9 @@
+<% title = 'Dashboard' %>
+<%- include('../partials/header-superadmin') %>
+<h1 class="mb-4">Super Admin Dashboard</h1>
+<div class="row">
+    <div class="col-md-4"><div class="card text-white bg-primary mb-3"><div class="card-body"><h5>Schools</h5><h2><%= schools.length %></h2></div></div></div>
+    <div class="col-md-4"><div class="card text-white bg-success mb-3"><div class="card-body"><h5>Events</h5><h2><%= events.length %></h2></div></div></div>
+    <div class="col-md-4"><div class="card text-white bg-info mb-3"><div class="card-body"><h5>School Admins</h5><h2><%= schoolAdmins.length %></h2></div></div></div>
+</div>
+<%- include('../partials/footer') %>

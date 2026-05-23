@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'School Admin Dashboard' %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .sidebar { min-height: 100vh; background: #1e3c72; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 12px 20px; transition: 0.2s; }
+        .sidebar a:hover { background: #2b4c7c; padding-left: 28px; }
+        .sidebar a i { margin-right: 10px; }
+        .content { padding: 20px; background: #f4f7fc; min-height: 100vh; }
+        .card-stats { border-radius: 15px; transition: 0.3s; }
+        .card-stats:hover { transform: translateY(-5px); }
+        .btn-action { margin: 2px; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar p-0">
+            <div class="text-center py-4">
+                <h4 class="text-white">School Admin</h4>
+                <small class="text-white-50"><%= user.fullName %></small>
+            </div>
+            <hr class="text-white">
+            <a href="/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="/admin/students"><i class="bi bi-people"></i> Students</a>
+            <a href="/admin/teachers"><i class="bi bi-person-badge"></i> Teachers</a>
+            <a href="/admin/parents"><i class="bi bi-heart"></i> Parents</a>
+            <a href="/admin/classes"><i class="bi bi-building"></i> Classes</a>
+            <a href="/admin/subjects"><i class="bi bi-book"></i> Subjects</a>
+            <a href="/admin/terms"><i class="bi bi-calendar3"></i> Terms</a>
+            <a href="/admin/results-entry"><i class="bi bi-pencil-square"></i> Enter Results</a>
+            <a href="/admin/results-analysis"><i class="bi bi-bar-chart"></i> Analysis</a>
+            <hr class="text-white">
+            <a href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+        <!-- Main content -->
+        <div class="col-md-10 content">

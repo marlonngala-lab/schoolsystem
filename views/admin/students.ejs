@@ -1,0 +1,69 @@
+<% title = 'Manage Students' %>
+<%- include('../partials/header') %>
+<h1>Students</h1>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addStudentModal">+ Add Student</button>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Student Number</th>
+            <th>Class</th>
+            <th>Gender</th>
+            <th>Access Code</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% students.forEach(s => { %>
+        <tr>
+            <td><%= s.name %></td>
+            <td><%= s.studentNumber %></td>
+            <td><%= s.classId ? s.classId.name : 'N/A' %></td>
+            <td><%= s.gender || 'Not specified' %></td>
+            <td><code><%= s.accessCode %></code></td>
+            <td>
+                <a href="/admin/students/edit/<%= s._id %>" class="btn btn-sm btn-warning">Edit</a>
+                <form method="POST" action="/admin/students/delete/<%= s._id %>" style="display:inline;">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete student?')">Delete</button>
+                </form>
+             </td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal">
+    <div class="modal-dialog">
+        <form method="POST" action="/admin/students">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5>Add Student</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input name="name" placeholder="Full Name" class="form-control mb-2" required>
+                    <select name="classId" class="form-control mb-2" required>
+                        <option value="">Select Class</option>
+                        <% classes.forEach(c => { %>
+                            <option value="<%= c._id %>"><%= c.name %></option>
+                        <% }) %>
+                    </select>
+                    <select name="gender" class="form-control mb-2">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Not specified" selected>Not specified</option>
+                    </select>
+                    <small class="text-muted">Student number and access code will be generated automatically.</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

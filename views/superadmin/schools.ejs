@@ -1,0 +1,148 @@
+<% title = 'Manage Schools' %>
+<%- include('../partials/header-superadmin') %>
+<h1>Schools</h1>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addSchoolModal">+ Add School</button>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr><th>Name</th><th>Address</th><th>Phone</th><th>Email</th><th>Motto</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        <% schools.forEach(school => { %>
+        <tr>
+            <td><%= school.name %></td>
+            <td><%= school.address || '-' %></td>
+            <td><%= school.phone || '-' %></td>
+            <td><%= school.email || '-' %></td>
+            <td><%= school.motto || '-' %></td>
+            <td>
+                <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editSchoolModal" 
+                    data-id="<%= school._id %>" data-name="<%= school.name %>" 
+                    data-address="<%= school.address %>" data-phone="<%= school.phone %>"
+                    data-email="<%= school.email %>" data-motto="<%= school.motto %>">Edit</button>
+                <form method="POST" action="/superadmin/schools/delete/<%= school._id %>" style="display:inline;">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete school? All related data will be lost.')">Delete</button>
+                </form>
+                <hr>
+                <!-- Upload Logo -->
+                <form method="POST" action="/superadmin/schools/<%= school._id %>/logo" enctype="multipart/form-data" class="mt-2">
+                    <input type="file" name="logo" accept="image/*" class="form-control form-control-sm mb-1">
+                    <button type="submit" class="btn btn-sm btn-secondary">Upload Logo</button>
+                </form>
+                <!-- Upload Sliding Image -->
+                <form method="POST" action="/superadmin/schools/<%= school._id %>/sliding" enctype="multipart/form-data" class="mt-2">
+                    <input type="file" name="sliding" accept="image/*" class="form-control form-control-sm mb-1">
+                    <button type="submit" class="btn btn-sm btn-secondary">Upload Sliding Image</button>
+                </form>
+                <!-- Report Card Logo Selection -->
+                <div class="mt-2">
+                    <strong>Report Card Logos:</strong><br>
+                    <form method="POST" action="/superadmin/schools/update-logos" style="display:inline;">
+                        <input type="hidden" name="schoolId" value="<%= school._id %>">
+                        <select name="leftLogo" class="form-select form-select-sm d-inline w-auto">
+                            <option value="">Left Logo</option>
+                            <% school.logos.forEach(logo => { %>
+                                <option value="<%= logo %>" <%= school.leftLogo === logo ? 'selected' : '' %>><%= logo.split('/').pop() %></option>
+                            <% }) %>
+                        </select>
+                        <select name="rightLogo" class="form-select form-select-sm d-inline w-auto">
+                            <option value="">Right Logo</option>
+                            <% school.logos.forEach(logo => { %>
+                                <option value="<%= logo %>" <%= school.rightLogo === logo ? 'selected' : '' %>><%= logo.split('/').pop() %></option>
+                            <% }) %>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-info">Set Positions</button>
+                    </form>
+                </div>
+                <!-- Display existing logos -->
+                <div class="mt-2">
+                    <strong>Logos:</strong><br>
+                    <% school.logos.forEach(logo => { %>
+                        <img src="<%= logo %>" width="40" class="m-1">
+                        <form method="POST" action="/superadmin/schools/delete-image" style="display:inline;">
+                            <input type="hidden" name="schoolId" value="<%= school._id %>">
+                            <input type="hidden" name="imageType" value="logo">
+                            <input type="hidden" name="imageUrl" value="<%= logo %>">
+                            <button class="btn btn-sm btn-danger">✖</button>
+                        </form>
+                    <% }) %>
+                </div>
+                <!-- Display sliding images -->
+                <div class="mt-2">
+                    <strong>Sliding Images:</strong><br>
+                    <% school.slidingImages.forEach(img => { %>
+                        <img src="<%= img %>" width="60" class="m-1">
+                        <form method="POST" action="/superadmin/schools/delete-image" style="display:inline;">
+                            <input type="hidden" name="schoolId" value="<%= school._id %>">
+                            <input type="hidden" name="imageType" value="sliding">
+                            <input type="hidden" name="imageUrl" value="<%= img %>">
+                            <button class="btn btn-sm btn-danger">✖</button>
+                        </form>
+                    <% }) %>
+                </div>
+             </td>
+         </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<!-- Add School Modal -->
+<div class="modal fade" id="addSchoolModal">
+    <div class="modal-dialog">
+        <form method="POST" action="/superadmin/schools">
+            <div class="modal-content">
+                <div class="modal-header"><h5>Add School</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <input name="name" placeholder="School Name" class="form-control mb-2" required>
+                    <textarea name="address" placeholder="Address" class="form-control mb-2"></textarea>
+                    <input name="phone" placeholder="Phone" class="form-control mb-2">
+                    <input name="email" placeholder="Email" class="form-control mb-2">
+                    <input name="motto" placeholder="Motto" class="form-control mb-2">
+                </div>
+                <div class="modal-footer"><button type="submit" class="btn btn-primary">Create</button></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit School Modal (similar, populate with data via JavaScript) -->
+<div class="modal fade" id="editSchoolModal">
+    <div class="modal-dialog">
+        <form method="POST" action="#" id="editSchoolForm">
+            <div class="modal-content">
+                <div class="modal-header"><h5>Edit School</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <input name="name" id="editName" placeholder="School Name" class="form-control mb-2" required>
+                    <textarea name="address" id="editAddress" placeholder="Address" class="form-control mb-2"></textarea>
+                    <input name="phone" id="editPhone" placeholder="Phone" class="form-control mb-2">
+                    <input name="email" id="editEmail" placeholder="Email" class="form-control mb-2">
+                    <input name="motto" id="editMotto" placeholder="Motto" class="form-control mb-2">
+                </div>
+                <div class="modal-footer"><button type="submit" class="btn btn-primary">Save Changes</button></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Populate edit modal
+    const editButtons = document.querySelectorAll('[data-bs-target="#editSchoolModal"]');
+    editButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const name = btn.dataset.name;
+            const address = btn.dataset.address;
+            const phone = btn.dataset.phone;
+            const email = btn.dataset.email;
+            const motto = btn.dataset.motto;
+            document.getElementById('editName').value = name;
+            document.getElementById('editAddress').value = address || '';
+            document.getElementById('editPhone').value = phone || '';
+            document.getElementById('editEmail').value = email || '';
+            document.getElementById('editMotto').value = motto || '';
+            document.getElementById('editSchoolForm').action = `/superadmin/schools/${id}`;
+        });
+    });
+</script>
+
+<%- include('../partials/footer') %>

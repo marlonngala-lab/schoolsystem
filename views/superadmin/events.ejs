@@ -1,0 +1,14 @@
+<% title = 'Manage Events' %>
+<%- include('../partials/header-superadmin') %>
+<h1>Events & News</h1>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addEventModal">+ Add Event</button>
+<table class="table"><thead><tr><th>Title</th><th>Description</th><th>Date</th><th>Type</th><th>Image</th><th>Actions</th></tr></thead>
+<tbody>
+    <% events.forEach(e => { %>
+    <tr><td><%= e.title %></td><td><%= e.description %></td><td><%= e.date.toDateString() %></td><td><%= e.type %></td><td><% if(e.imageUrl) { %><img src="<%= e.imageUrl %>" width="50"><% } %></td>
+    <td><form method="POST" action="/superadmin/events/delete/<%= e._id %>"><button class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</button></form></td></tr>
+    <% }) %>
+</tbody></table>
+
+<div class="modal fade" id="addEventModal"><div class="modal-dialog"><form method="POST" action="/superadmin/events" enctype="multipart/form-data"><div class="modal-content"><div class="modal-header"><h5>Add Event/News</h5></div><div class="modal-body"><input name="title" placeholder="Title" class="form-control mb-2" required><textarea name="description" placeholder="Description" class="form-control mb-2"></textarea><input type="date" name="date" class="form-control mb-2"><select name="type" class="form-control mb-2"><option>event</option><option>news</option><option>notification</option></select><input type="file" name="eventImage" accept="image/*" class="form-control mb-2"></div><div class="modal-footer"><button type="submit" class="btn btn-primary">Save</button></div></div></form></div></div>
+<%- include('../partials/footer') %>

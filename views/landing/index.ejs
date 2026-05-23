@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= school ? school.name : 'School' %> | Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2b4c7c;
+            --accent: #ffc107;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 0;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .carousel-img {
+            height: 500px;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+        .carousel-caption {
+            background: rgba(0,0,0,0.6);
+            border-radius: 20px;
+            padding: 20px;
+        }
+        .motto-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+        .event-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        .btn-outline-light:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/"><i class="bi bi-mortarboard"></i> <%= school ? school.name : 'EduTrack' %></a>
+            <div class="ms-auto">
+                <a href="/auth/login" class="btn btn-outline-light me-2"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+                <a href="/auth/register/parent" class="btn btn-warning"><i class="bi bi-person-plus"></i> Parent Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Welcome Message -->
+    <div class="hero">
+        <div class="container">
+            <h1><i class="bi bi-emoji-smile"></i> Welcome to <%= school ? school.name : 'Our School' %></h1>
+            <p class="lead">Empowering young minds for a brighter future</p>
+        </div>
+    </div>
+
+    <!-- Image Carousel (Sliding Pictures) -->
+    <div id="schoolCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <% if (school && school.slidingImages && school.slidingImages.length) { %>
+                <% school.slidingImages.forEach((_, idx) => { %>
+                    <button type="button" data-bs-target="#schoolCarousel" data-bs-slide-to="<%= idx %>" class="<%= idx === 0 ? 'active' : '' %>"></button>
+                <% }) %>
+            <% } else { %>
+                <button type="button" data-bs-target="#schoolCarousel" data-bs-slide-to="0" class="active"></button>
+            <% } %>
+        </div>
+        <div class="carousel-inner">
+            <% if (school && school.slidingImages && school.slidingImages.length) { %>
+                <% school.slidingImages.forEach((img, idx) => { %>
+                    <div class="carousel-item <%= idx === 0 ? 'active' : '' %>">
+                        <img src="<%= img %>" class="d-block w-100 carousel-img" alt="School image">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5><%= school.name %></h5>
+                            <p><%= school.motto %></p>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="carousel-item active">
+                    <img src="https://via.placeholder.com/1600x500?text=Upload+School+Images" class="d-block w-100 carousel-img">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Upload Sliding Images</h5>
+                        <p>Go to Super Admin → Schools → Upload Sliding Images</p>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#schoolCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#schoolCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- School Motto & Info Card -->
+    <div class="container">
+        <div class="motto-card">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="text-primary"><i class="bi bi-quote"></i> Our Motto</h2>
+                    <p class="lead fst-italic"><%= school ? school.motto : 'Excellence, Integrity, Service' %></p>
+                    <address>
+                        <i class="bi bi-geo-alt-fill text-primary"></i> <%= school ? school.address : '123 School Street' %><br>
+                        <i class="bi bi-telephone-fill text-primary"></i> <%= school ? school.phone : '+1 234 567 890' %><br>
+                        <i class="bi bi-envelope-fill text-primary"></i> <%= school ? school.email : 'info@school.com' %>
+                    </address>
+                </div>
+                <div class="col-md-4 text-center">
+                    <% if (school && school.logos && school.logos.length) { %>
+                        <img src="<%= school.logos[0] %>" alt="School Logo" style="max-height: 120px;">
+                    <% } else { %>
+                        <i class="bi bi-mortarboard" style="font-size: 80px; color: var(--primary);"></i>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Events & News -->
+    <div class="container mt-5">
+        <h2 class="text-center mb-4"><i class="bi bi-calendar-event"></i> Latest Events & Announcements</h2>
+        <div class="row">
+            <% if (events && events.length) { %>
+                <% events.slice(0, 3).forEach(ev => { %>
+                    <div class="col-md-4 mb-4">
+                        <div class="card event-card h-100">
+                            <% if (ev.imageUrl) { %>
+                                <img src="<%= ev.imageUrl %>" class="card-img-top" style="height: 200px; object-fit: cover;">
+                            <% } else { %>
+                                <div class="bg-secondary text-white text-center py-5"><i class="bi bi-image" style="font-size: 50px;"></i></div>
+                            <% } %>
+                            <div class="card-body">
+                                <h5 class="card-title"><%= ev.title %></h5>
+                                <p class="card-text"><%= ev.description %></p>
+                                <small class="text-muted"><i class="bi bi-calendar3"></i> <%= new Date(ev.date).toDateString() %></small>
+                                <div class="mt-2"><span class="badge bg-info"><%= ev.type %></span></div>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p class="text-center">No events yet. Please check back later.</p>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; <%= new Date().getFullYear() %> <%= school ? school.name : 'School Management System' %>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

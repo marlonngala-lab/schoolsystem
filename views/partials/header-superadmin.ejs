@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Super Admin Dashboard' %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .sidebar { min-height: 100vh; background: #0d3b66; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 12px 20px; transition: 0.2s; }
+        .sidebar a:hover { background: #1e5a8a; padding-left: 28px; }
+        .sidebar a i { margin-right: 10px; }
+        .content { padding: 20px; background: #f4f7fc; min-height: 100vh; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 sidebar p-0">
+            <div class="text-center py-4">
+                <h4 class="text-white">Super Admin</h4>
+                <small class="text-white-50"><%= user.fullName %></small>
+            </div>
+            <hr class="text-white">
+            <a href="/superadmin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="/superadmin/schools"><i class="bi bi-building"></i> Schools</a>
+            <a href="/superadmin/landing-editor"><i class="bi bi-globe"></i> Landing Page</a>
+            <a href="/superadmin/events"><i class="bi bi-calendar-event"></i> Events</a>
+            <a href="/superadmin/grading"><i class="bi bi-bar-chart"></i> Grading</a>
+            <a href="/superadmin/school-admins"><i class="bi bi-people"></i> School Admins</a>
+            <hr class="text-white">
+            <a href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+        <div class="col-md-10 content">

@@ -1,0 +1,61 @@
+<% title = 'Grading System' %>
+<%- include('../partials/header-superadmin') %>
+<h1>Grading System</h1>
+
+<form method="POST" action="/superadmin/grading">
+    <table class="table table-bordered" id="gradingTable">
+        <thead>
+            <tr><th>Min %</th><th>Max %</th><th>Grade</th><th>Remark</th><th></th></tr>
+        </thead>
+        <tbody>
+            <% if (grading && grading.length) { %>
+                <% grading.forEach((g, idx) => { %>
+                <tr>
+                    <td><input type="number" name="min[]" value="<%= g.min %>" class="form-control" required></td>
+                    <td><input type="number" name="max[]" value="<%= g.max %>" class="form-control" required></td>
+                    <td><input type="text" name="grade[]" value="<%= g.grade %>" class="form-control" required></td>
+                    <td><input type="text" name="remark[]" value="<%= g.remark %>" class="form-control"></td>
+                    <td><button type="button" class="btn btn-sm btn-danger removeRow">X</button></td>
+                </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td><input type="number" name="min[]" placeholder="0" class="form-control"></td>
+                    <td><input type="number" name="max[]" placeholder="100" class="form-control"></td>
+                    <td><input type="text" name="grade[]" placeholder="A" class="form-control"></td>
+                    <td><input type="text" name="remark[]" placeholder="Excellent" class="form-control"></td>
+                    <td><button type="button" class="btn btn-sm btn-danger removeRow">X</button></td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+    <button type="button" class="btn btn-secondary" id="addRow">Add Row</button>
+    <button type="submit" class="btn btn-primary">Save Grading</button>
+</form>
+
+<script>
+    document.getElementById('addRow').addEventListener('click', function() {
+        let tbody = document.querySelector('#gradingTable tbody');
+        let newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td><input type="number" name="min[]" class="form-control"></td>
+            <td><input type="number" name="max[]" class="form-control"></td>
+            <td><input type="text" name="grade[]" class="form-control"></td>
+            <td><input type="text" name="remark[]" class="form-control"></td>
+            <td><button type="button" class="btn btn-sm btn-danger removeRow">X</button></td>
+        `;
+        tbody.appendChild(newRow);
+        attachRemoveEvents();
+    });
+    function attachRemoveEvents() {
+        document.querySelectorAll('.removeRow').forEach(btn => {
+            btn.removeEventListener('click', removeRow);
+            btn.addEventListener('click', removeRow);
+        });
+    }
+    function removeRow(e) {
+        e.target.closest('tr').remove();
+    }
+    attachRemoveEvents();
+</script>
+<%- include('../partials/footer') %>

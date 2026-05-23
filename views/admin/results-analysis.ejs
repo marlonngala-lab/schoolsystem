@@ -1,0 +1,33 @@
+<% title = 'Results Analysis' %>
+<%- include('../partials/header') %>
+<h1>Results Analysis & Download</h1>
+
+<form method="GET" action="/admin/results-analysis" class="row g-3 mb-4">
+    <div class="col-md-5"><select name="classId" class="form-control" required><option value="">Select Class</option><% classes.forEach(c => { %><option value="<%= c._id %>" <%= classId == c._id ? 'selected' : '' %>><%= c.name %></option><% }) %></select></div>
+    <div class="col-md-5"><select name="termId" class="form-control" required><option value="">Select Term</option><% terms.forEach(t => { %><option value="<%= t._id %>" <%= termId == t._id ? 'selected' : '' %>><%= t.name %></option><% }) %></select></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary">Analyze</button></div>
+</form>
+
+<% if (analysis.length) { %>
+    <div class="mb-3">
+        <a href="/admin/download-results?classId=<%= classId %>&termId=<%= termId %>" class="btn btn-success"><i class="bi bi-file-excel"></i> Download Excel</a>
+    </div>
+    <table class="table table-striped">
+        <thead><tr><th>Rank</th><th>Student Name</th><th>Roll No</th><th>Total Marks</th><th>Percentage</th><th>Grade</th></tr></thead>
+        <tbody>
+            <% analysis.forEach((a, idx) => { %>
+            <tr>
+                <td><%= idx+1 %></td>
+                <td><%= a.student %></td>
+                <td><%= a.rollNo %></td>
+                <td><%= a.total %></td>
+                <td><%= a.percentage.toFixed(2) %>%</td>
+                <td><span class="badge bg-info"><%= a.grade %></span></td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+<% } else if (classId && termId) { %>
+    <div class="alert alert-warning">No results found for this class and term.</div>
+<% } %>
+<%- include('../partials/footer') %>

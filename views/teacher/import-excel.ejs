@@ -1,0 +1,9 @@
+<% title = 'Import Excel' %>
+<%- include('../partials/header-teacher') %>
+<h1>Import Results from Excel</h1>
+<form method="POST" enctype="multipart/form-data" action="/teacher/import-excel">
+    <div class="mb-3"><label>Select Term</label><select name="termId" class="form-control"><% terms.forEach(t => { %><option value="<%= t._id %>"><%= t.name %></option><% }) %></select></div>
+    <div class="mb-3"><label>Excel File (.xlsx)</label><input type="file" name="excelFile" class="form-control" accept=".xlsx" required></div>
+    <button type="submit" class="btn btn-primary">Upload & Import</button>
+</form>
+<%- include('../partials/footer') %>

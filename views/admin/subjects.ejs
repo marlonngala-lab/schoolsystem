@@ -1,0 +1,16 @@
+<% title = 'Manage Subjects' %>
+<%- include('../partials/header') %>
+<h1>Subjects</h1>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addSubjectModal">+ Add Subject</button>
+<table class="table">
+    <thead><tr><th>Subject Name</th><th>Code</th><th>Max Marks</th><th>Actions</th></tr></thead>
+    <tbody>
+        <% subjects.forEach(s => { %>
+        <tr><td><%= s.name %></td><td><%= s.code %></td><td><%= s.maxMarks %></td>
+        <td><form method="POST" action="/admin/subjects/delete/<%= s._id %>"><button class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</button></form></td></tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<div class="modal fade" id="addSubjectModal"><div class="modal-dialog"><form method="POST" action="/admin/subjects"><div class="modal-content"><div class="modal-header"><h5>Add Subject</h5></div><div class="modal-body"><input name="name" placeholder="Subject Name" class="form-control mb-2" required><input name="code" placeholder="Code (e.g., MATH101)" class="form-control mb-2"><input name="maxMarks" type="number" placeholder="Max Marks" class="form-control mb-2" required></div><div class="modal-footer"><button type="submit" class="btn btn-primary">Save</button></div></div></form></div></div>
+<%- include('../partials/footer') %>

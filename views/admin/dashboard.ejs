@@ -1,0 +1,10 @@
+<% title = 'School Admin Dashboard' %>
+<%- include('../partials/header') %>
+<h1 class="mb-4">Dashboard</h1>
+<div class="row">
+    <div class="col-md-3 mb-3"><div class="card card-stats bg-primary text-white"><div class="card-body"><h5><i class="bi bi-people"></i> Students</h5><h2><%= students.length %></h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card card-stats bg-success text-white"><div class="card-body"><h5><i class="bi bi-person-badge"></i> Teachers</h5><h2><%= teachers.length %></h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card card-stats bg-info text-white"><div class="card-body"><h5><i class="bi bi-building"></i> Classes</h5><h2><%= classes.length %></h2></div></div></div>
+    <div class="col-md-3 mb-3"><div class="card card-stats bg-warning text-white"><div class="card-body"><h5><i class="bi bi-calendar3"></i> Terms</h5><h2><%= terms.length %></h2></div></div></div>
+</div>
+<%- include('../partials/footer') %>

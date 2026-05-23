@@ -1,0 +1,26 @@
+<% title = 'Edit Class' %>
+<%- include('../partials/header') %>
+<h1>Edit Class</h1>
+<form method="POST" action="/admin/classes/edit/<%= class._id %>">
+    <div class="mb-3"><label>Class Name</label><input name="name" value="<%= class.name %>" class="form-control" required></div>
+    <div class="mb-3">
+        <label>Class Teacher (optional)</label>
+        <select name="teacherId" class="form-control">
+            <option value="">None</option>
+            <% teachers.forEach(t => { %>
+                <option value="<%= t._id %>" <%= class.teacherId && class.teacherId._id.toString() === t._id.toString() ? 'selected' : '' %>><%= t.fullName %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Subjects (hold Ctrl to select multiple)</label>
+        <select name="subjects" multiple class="form-control">
+            <% subjects.forEach(s => { %>
+                <option value="<%= s._id %>" <%= class.subjects && class.subjects.map(sb => sb._id.toString()).includes(s._id.toString()) ? 'selected' : '' %>><%= s.name %></option>
+            <% }) %>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="/admin/classes" class="btn btn-secondary">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

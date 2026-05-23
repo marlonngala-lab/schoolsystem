@@ -1,0 +1,50 @@
+<% title = 'Manage Teachers' %>
+<%- include('../partials/header') %>
+<h1>Teachers</h1>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addTeacherModal">+ Add Teacher</button>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr><th>Name</th><th>Email</th><th>Phone</th><th>Assigned Class</th><th>Password</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        <% teachers.forEach(teacher => { %>
+        <tr>
+            <td><%= teacher.fullName %></td>
+            <td><%= teacher.email %></td>
+            <td><%= teacher.phone || '-' %></td>
+            <td><%= teacher.teacherClass ? teacher.teacherClass.name : 'None' %></td>
+            <td><code><%= teacher.plainPassword || '—' %></code></td>
+            <td>
+                <a href="/admin/teachers/edit/<%= teacher._id %>" class="btn btn-sm btn-warning">Edit</a>
+                <form method="POST" action="/admin/teachers/reset/<%= teacher._id %>" style="display:inline;"><button class="btn btn-sm btn-info">Reset Pass</button></form>
+                <form method="POST" action="/admin/teachers/delete/<%= teacher._id %>" style="display:inline;"><button class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</button></form>
+            </td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<!-- Add Modal -->
+<div class="modal fade" id="addTeacherModal">
+    <div class="modal-dialog">
+        <form method="POST" action="/admin/teachers">
+            <div class="modal-content">
+                <div class="modal-header"><h5>Add Teacher</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <input name="fullName" placeholder="Full Name" class="form-control mb-2" required>
+                    <input name="email" type="email" placeholder="Email" class="form-control mb-2" required>
+                    <input name="phone" placeholder="Phone" class="form-control mb-2">
+                    <select name="teacherClass" class="form-control mb-2">
+                        <option value="">Select Class (optional)</option>
+                        <% classes.forEach(cls => { %>
+                            <option value="<%= cls._id %>"><%= cls.name %></option>
+                        <% }) %>
+                    </select>
+                    <small class="text-muted">Password will be auto-generated and shown in table.</small>
+                </div>
+                <div class="modal-footer"><button type="submit" class="btn btn-primary">Create</button></div>
+            </div>
+        </form>
+    </div>
+</div>
+<%- include('../partials/footer') %>

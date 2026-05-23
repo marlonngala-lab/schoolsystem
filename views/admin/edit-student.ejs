@@ -1,0 +1,20 @@
+<% title = 'Edit Student' %>
+<%- include('../partials/header') %>
+<h1>Edit Student</h1>
+<form method="POST" action="/admin/students/edit/<%= student._id %>">
+    <input name="name" value="<%= student.name %>" class="form-control mb-2" required>
+    <select name="classId" class="form-control mb-2">
+        <% classes.forEach(c => { %>
+            <option value="<%= c._id %>" <%= student.classId && student.classId._id.toString() === c._id.toString() ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+    </select>
+    <select name="gender" class="form-control mb-2">
+        <option value="Male" <%= student.gender === 'Male' ? 'selected' : '' %>>Male</option>
+        <option value="Female" <%= student.gender === 'Female' ? 'selected' : '' %>>Female</option>
+        <option value="Other" <%= student.gender === 'Other' ? 'selected' : '' %>>Other</option>
+        <option value="Not specified" <%= student.gender === 'Not specified' ? 'selected' : '' %>>Not specified</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="/admin/students" class="btn btn-secondary">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

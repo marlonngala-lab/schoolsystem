@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Teacher Dashboard' %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .sidebar { min-height: 100vh; background: #1e3c72; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 12px 20px; transition: 0.2s; }
+        .sidebar a:hover { background: #2b4c7c; padding-left: 28px; }
+        .content { padding: 20px; background: #f4f7fc; min-height: 100vh; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 sidebar p-0">
+            <div class="text-center py-4">
+                <h4 class="text-white">Teacher Portal</h4>
+                <small class="text-white-50"><%= user.fullName %></small>
+            </div>
+            <hr class="text-white">
+            <a href="/teacher/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="/teacher/results-entry"><i class="bi bi-pencil-square"></i> Enter Results</a>
+            <a href="/teacher/import-excel"><i class="bi bi-file-excel"></i> Import Excel</a>
+            <a href="/teacher/analysis"><i class="bi bi-bar-chart"></i> Analysis</a>
+            <hr class="text-white">
+            <a href="/auth/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+        <div class="col-md-10 content">

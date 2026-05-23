@@ -1,0 +1,35 @@
+<% title = 'Enter Results' %>
+<%- include('../partials/header') %>
+<h1>Enter / Edit Results</h1>
+
+<form method="GET" action="/admin/results-entry" class="row g-3 mb-4">
+    <div class="col-md-4"><select name="classId" class="form-control" required><option value="">Select Class</option><% classes.forEach(c => { %><option value="<%= c._id %>" <%= classId == c._id ? 'selected' : '' %>><%= c.name %></option><% }) %></select></div>
+    <div class="col-md-4"><select name="termId" class="form-control" required><option value="">Select Term</option><% terms.forEach(t => { %><option value="<%= t._id %>" <%= termId == t._id ? 'selected' : '' %>><%= t.name %></option><% }) %></select></div>
+    <div class="col-md-4"><select name="subjectId" class="form-control" required><option value="">Select Subject</option><% subjects.forEach(s => { %><option value="<%= s._id %>" <%= subjectId == s._id ? 'selected' : '' %>><%= s.name %></option><% }) %></select></div>
+    <div class="col-md-12"><button type="submit" class="btn btn-primary">Load Students</button></div>
+</form>
+
+<% if (students.length > 0) { %>
+<form method="POST" action="/admin/results-entry">
+    <input type="hidden" name="classId" value="<%= classId %>">
+    <input type="hidden" name="termId" value="<%= termId %>">
+    <input type="hidden" name="subjectId" value="<%= subjectId %>">
+    <table class="table table-bordered">
+        <thead><tr><th>Student Name</th><th>Roll No</th><th>Marks Obtained</th><th>Remarks / Comments</th></tr></thead>
+        <tbody>
+            <% students.forEach((s, idx) => { 
+                const existingMark = marks.find(m => m.studentId && m.studentId._id.toString() === s._id.toString());
+            %>
+            <tr>
+                <td><%= s.name %></td>
+                <td><%= s.rollNo %></td>
+                <td><input type="number" name="marks[]" value="<%= existingMark ? existingMark.marksObtained : '' %>" class="form-control" step="0.5" min="0" max="100"></td>
+                <td><input type="text" name="remarks[]" value="<%= existingMark ? existingMark.remarks : '' %>" class="form-control" placeholder="Optional comment"></td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-success">Save Results</button>
+</form>
+<% } %>
+<%- include('../partials/footer') %>

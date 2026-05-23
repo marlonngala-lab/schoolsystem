@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><title>Report Card</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body onload="window.print()">
+<div class="container mt-5">
+    <h2 class="text-center"><%= student.classId ? student.classId.schoolId?.name : 'School' %> Report Card</h2>
+    <p><strong>Student:</strong> <%= student.name %> (Roll No: <%= student.studentNumber %>)</p>
+    <p><strong>Class:</strong> <%= student.classId ? student.classId.name : 'N/A' %></p>
+    <p><strong>Term:</strong> <%= term.name %></p>
+    <table class="table table-bordered"><thead><tr><th>Subject</th><th>Marks Obtained</th><th>Max Marks</th><th>%</th></tr></thead>
+    <tbody>
+        <% results.forEach(r => { %>
+        <tr><td><%= r.subject %></td><td><%= r.obtained %></td><td><%= r.max %></td><td><%= ((r.obtained/r.max)*100).toFixed(1) %>%</td></tr>
+        <% }) %>
+        <tr class="table-dark"><th>Total</th><th><%= totalObtained %></th><th><%= totalMax %></th><th><%= percentage.toFixed(1) %>%</th></tr>
+    </tbody>
+    </table>
+    <p><strong>Percentage:</strong> <%= percentage.toFixed(1) %>%</p>
+    <p><strong>Grade:</strong> <%= grade %></p>
+</div>
+</body></html>

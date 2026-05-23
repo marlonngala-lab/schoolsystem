@@ -1,0 +1,9 @@
+<% title = 'Link Child' %>
+<%- include('../partials/header-parent') %>
+<h1>Link Your Child</h1>
+<form method="POST">
+    <div class="mb-3"><label>Access Code (from school)</label><input name="accessCode" class="form-control" required></div>
+    <div class="mb-3"><label>Relationship (e.g., Father, Mother, Guardian)</label><input name="relationship" class="form-control" required></div>
+    <button type="submit" class="btn btn-primary">Link Child</button>
+</form>
+<%- include('../partials/footer') %>

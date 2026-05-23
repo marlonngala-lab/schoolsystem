@@ -1,0 +1,50 @@
+<% title = 'Landing Page Editor' %>
+<%- include('../partials/header-superadmin') %>
+<h1>School Information (Landing Page)</h1>
+
+<form method="POST" action="/superadmin/landing-editor/<%= school._id %>">
+    <div class="mb-3"><label>School Name</label><input name="name" value="<%= school.name %>" class="form-control" required></div>
+    <div class="mb-3"><label>Address</label><textarea name="address" class="form-control"><%= school.address %></textarea></div>
+    <div class="mb-3"><label>Phone</label><input name="phone" value="<%= school.phone %>" class="form-control"></div>
+    <div class="mb-3"><label>Email</label><input name="email" value="<%= school.email %>" class="form-control"></div>
+    <div class="mb-3"><label>Motto</label><input name="motto" value="<%= school.motto %>" class="form-control"></div>
+    <button type="submit" class="btn btn-primary">Update Landing Page Info</button>
+</form>
+
+<hr>
+<h3>School Logos</h3>
+<form method="POST" action="/superadmin/schools/<%= school._id %>/logo" enctype="multipart/form-data">
+    <input type="file" name="logo" accept="image/*" class="form-control mb-2">
+    <button type="submit" class="btn btn-success">Upload Logo</button>
+</form>
+<div class="mt-2">
+    <% school.logos.forEach(logo => { %>
+        <img src="<%= logo %>" width="100" class="m-1">
+        <form method="POST" action="/superadmin/schools/delete-image" style="display:inline;">
+            <input type="hidden" name="schoolId" value="<%= school._id %>">
+            <input type="hidden" name="imageType" value="logo">
+            <input type="hidden" name="imageUrl" value="<%= logo %>">
+            <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+    <% }) %>
+</div>
+
+<hr>
+<h3>Sliding Images (Carousel)</h3>
+<form method="POST" action="/superadmin/schools/<%= school._id %>/sliding" enctype="multipart/form-data">
+    <input type="file" name="sliding" accept="image/*" class="form-control mb-2">
+    <button type="submit" class="btn btn-success">Upload Sliding Image</button>
+</form>
+<div class="mt-2">
+    <% school.slidingImages.forEach(img => { %>
+        <img src="<%= img %>" width="150" class="m-1">
+        <form method="POST" action="/superadmin/schools/delete-image" style="display:inline;">
+            <input type="hidden" name="schoolId" value="<%= school._id %>">
+            <input type="hidden" name="imageType" value="sliding">
+            <input type="hidden" name="imageUrl" value="<%= img %>">
+            <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+    <% }) %>
+</div>
+
+<%- include('../partials/footer') %>

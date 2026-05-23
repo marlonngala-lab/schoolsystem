@@ -1,0 +1,14 @@
+<% title = 'Teacher Dashboard' %>
+<%- include('../partials/header-teacher') %>
+<h1>Welcome, <%= user.fullName %></h1>
+<% if (assignedClass) { %>
+    <div class="card"><div class="card-body">Your assigned class: <strong><%= assignedClass.name %></strong></div></div>
+    <div class="mt-3">
+        <a href="/teacher/results-entry" class="btn btn-primary">Enter Results</a>
+        <a href="/teacher/import-excel" class="btn btn-info">Import Excel</a>
+        <a href="/teacher/analysis" class="btn btn-secondary">View Analysis</a>
+    </div>
+<% } else { %>
+    <div class="alert alert-warning">No class assigned yet. Contact school admin.</div>
+<% } %>
+<%- include('../partials/footer') %>
